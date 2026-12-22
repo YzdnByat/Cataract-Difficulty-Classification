@@ -1,10 +1,10 @@
 # Cataract severity backbone comparison
 
-This project extends the GitHub severity trainer from `Codes/Swin_Small_Comparisons`. It fine-tunes the complete backbone and the same four-output linear head for the paper baseline. Copy this directory into `Codes/Universal_Severity_Comparisons` in your repository. Import the two notebooks from the release's `notebooks` directory into Kaggle. The training notebook also accepts the complete release ZIP as a Kaggle input.
+Use the matching [baseline notebook](../../notebooks/02_baselines/) with local original inputs. Cloud IDs are blank.
 
 ## Cohort and fixed split
 
-The canonical severity CSV contains 2,540 labeled frames from 645 video IDs. The source IDs and canonical label fingerprint are in `cataract_swin/sources.json`. The original two-model trainer stratifies at video level with seed 42 and a 70/15/15 allocation. The paper trainer runs the same splitter and checks a frozen SHA-256 of the sorted (file, video, label, split) table. It checks that every video has one role, rejects identical image bytes crossing roles, and saves the full manifest. Patient identity across distinct video IDs would require a separate linkage table.
+The canonical severity CSV contains 2,540 labeled frames from 645 video IDs. The source configuration and canonical label fingerprint are in `cataract_swin/sources.json`. The original two-model trainer stratifies at video level with seed 42 and a 70/15/15 allocation. The paper trainer runs the same splitter and checks a frozen SHA-256 of the sorted (file, video, label, split) table. It checks that every video has one role, rejects identical image bytes crossing roles, and saves the full manifest. Patient identity across distinct video IDs would require a separate linkage table.
 
 | Split | Videos | Low | Dense | Mature | Brunescent | Total frames |
 |---|---:|---:|---:|---:|---:|---:|
@@ -65,6 +65,6 @@ The suite-level `comparison/comparison.xlsx` summarizes selected completed model
 
 ## Interpretability notebook
 
-Upload individual training ZIPs to a private Kaggle input, or place them inside one ZIP and paste its Google Drive file link in the notebook. Keep the generated per-model filenames when nesting archives. A single ZIP of unpacked run folders also works. The analysis notebook contains its own model and evaluation code and requires no GitHub checkout.
+Use the matching [interpretation notebook](../../notebooks/04_interpretation/) with LOCAL_INPUT pointing to saved runs.
 
 Select the models, presets, CAM target/layers, case filters, t-SNE dimensions, perplexities, and seeds in cell one. Prediction verification uses the saved frame identity, class order and class probabilities. The CAM filters apply only to case maps. Each model's t-SNE fits use all its held-out frames. The paired plots require the same frame IDs, labels, class order and source-image hashes. The notebook writes native CAM arrays, overlay panels, per-frame manifests, error tables, pooled embeddings, 2D and 3D coordinates, 300-DPI PNG/PDF figures and an interactive 3D HTML view. Heatmaps are scaled within each image. Differences in cluster spacing across separate t-SNE fits have no common numeric scale.

@@ -1,10 +1,10 @@
 # Poor pupil dilation backbone comparison
 
-Fine-tune the same 21 backbones as the published universal severity trainer. A frame has one of two reference labels, 0 for normal and 1 for poor dilation. The linear head produces two class logits. Both scores have gradients for class-specific Grad-CAM and Grad-CAM++.
+Fine-tune the 21 available backbones (19 in the matched benchmark). A frame has one of two reference labels, 0 for normal and 1 for poor dilation. The linear head produces two class logits. Both scores have gradients for class-specific Grad-CAM and Grad-CAM++.
 
 ## Dataset and split
 
-The source IDs in `cataract_swin/sources.json` point to the audited Drive image ZIP and CSV. The training notebook also accepts local image ZIP and CSV or XLSX paths. The Excel override reads the linked workbook’s original sheet, named `Dataset_Severity_V2`. The current CSV and XLSX agree after one exact duplicate is collapsed. The older mapped project workbook has different labels.
+Use the matching [baseline notebook](../../notebooks/02_baselines/) with local original inputs. Cloud IDs are blank.
 
 The 700 original video IDs map to 679 recording groups, including 21 linked pairs. The included `cataract_swin/recording_split.csv` freezes the preflight holdout, generated with seed 42 and 70/15/15 stratification by the label composition of each recording. Each frame keeps its own reference label, including frames from the 57 videos with both labels. The loader validates image bytes, frame identities, class labels and split assignment hashes. Each model uses exactly the same held-out frame identities under a given preset.
 
@@ -42,7 +42,7 @@ The default `baseline` uses all three sources. The optional `gray_world`, `white
 The first training notebook cell controls model selection, presets and common training overrides. The shared configuration is `configs/poor_dilation_universal.yaml`. A command-line run from this directory uses the same entry points.
 
 ```bash
-python experiments.py prepare --data-dir /tmp/pd-data
+python experiments.py prepare --data-dir /tmp/pd-data --images-zip /path/to/images.zip --metadata /path/to/metadata.csv
 python experiments.py run --data-dir /tmp/pd-data --output-dir /kaggle/working/poor_dilation_paper_v1 --models ResNet50 Swin-Small --presets baseline --gpu 0,1
 ```
 
@@ -50,4 +50,4 @@ Each completed model ZIP contains the selected checkpoint, configuration, source
 
 The suite produces `comparison/comparison.xlsx` and detailed CSV files. The full holdout row is `full_binary`. The binary metrics include poor-dilation sensitivity, specificity, precision, macro-F1, ROC AUC and average precision. Source-restricted comparisons use the same frame identities. After saving a session, completed full ZIPs can be recovered into the same output layout. An interrupted model with retained working files resumes from its saved best checkpoint.
 
-The interpretation notebook accepts full or compact model ZIPs. Set the results folder in its first cell. With `CLASS_IDS = [1]` only true poor-dilation frames receive CAMs. With `ERRORS_ONLY = True` the CAM selection is restricted to misclassified frames. t-SNE always uses the complete test set for the selected preset. Its 2D and 3D projections are fitted separately per model. Classification markers preserve the true class as fill and the predicted class as the outline for errors. Saved frame identities and probabilities allow each point to be traced to its source.
+Use the matching [interpretation notebook](../../notebooks/04_interpretation/) with LOCAL_INPUT pointing to saved runs.

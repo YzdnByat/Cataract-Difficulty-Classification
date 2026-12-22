@@ -1,8 +1,0 @@
-optuna
-gdown
-pandas
-numpy
-scikit-learn
-Pillow
-matplotlib
-seaborn

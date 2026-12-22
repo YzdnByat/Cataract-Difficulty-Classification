@@ -1,32 +1,34 @@
-# Results
+# Reading the results
 
-I report K-fold evaluations and CNN hyperparameter optimization for cataract severity classification and poor pupil dilation detection.
+## Fixed split
 
-| Experiment | Cataract severity | Poor pupil dilation |
-| --- | --- | --- |
-| CNN K-fold | [11 models](kfold/cnn/severity/) | [10 models](kfold/cnn/poor_dilation/) |
-| Transformer K-fold | [4 models](kfold/transformers/severity/) | [4 models](kfold/transformers/poor_dilation/) |
-| Optuna optimization | [10 CNNs](optuna/severity/) | [10 CNNs](optuna/poor_dilation/) |
+The [appearance](severity_baseline.csv) and [dilation](poor_dilation_baseline.csv) tables contain one row per backbone, sorted by validation macro-F1. The test sets contain 381 and 441 frames respectively. Each table uses the same 19 backbones. The two extra dilation runs, ViT-B/32 and DeiT-Small-Distilled, fall outside this comparison.
 
-## K-fold summary
+## Four-fold evaluation
 
-These models achieved the highest mean macro-F1 per task and family. Scores are **five-fold mean ± sample standard deviation (%)**.
+| Task | Pooled predictions | Individual folds | Mean and standard deviation |
+|---|---|---|---|
+| Appearance | [Pooled](severity_pooled_metrics.csv) | [Folds](severity_per_fold_metrics.csv) | [Summary](severity_fold_mean_sd.csv) |
+| Dilation | [Pooled](poor_dilation_pooled_metrics.csv) | [Folds](poor_dilation_per_fold_metrics.csv) | [Summary](poor_dilation_fold_mean_sd.csv) |
 
-| Task | Family | Model | Accuracy (%) | Macro-F1 (%) |
-| --- | --- | --- | ---: | ---: |
-| Cataract severity | CNN | [ResNet50](kfold/cnn/severity/resnet50/) | 86.42 ± 2.78 | 86.05 ± 2.07 |
-| Poor pupil dilation | CNN | [ResNet50](kfold/cnn/poor_dilation/resnet50/) | 93.87 ± 2.68 | 88.87 ± 3.70 |
-| Cataract severity | Transformer | [Swin-Small](kfold/transformers/severity/Swin-Small/) | 88.59 ± 1.85 | 89.54 ± 2.61 |
-| Poor pupil dilation | Transformer | [ViT-B/16](kfold/transformers/poor_dilation/ViT-B_16/) | 96.68 ± 1.29 | 94.33 ± 1.00 |
+Select test rows for outer-fold performance. Pooled macro-F1 uses combined confusion counts. Averaging the four fold scores gives each fold equal weight and can produce a different value. Baseline and cross-validation scores use fractions.
 
-I used identical stratified, video-grouped folds for both families (seed **42**): **2,541 severity frames/645 groups** and **3,081 dilation frames/700 groups**. Training configurations differ.
+[Paired counts](paired_counts.csv) aggregate the two models' decisions by task, fold, numbered group and reference class. Each row represents the number of frames with the given pair of decisions. Group numbers are local to a task. The Farabi flag selects appearance frames for the three-reference-class analysis. The CNN is EfficientNet-B1 for appearance and DenseNet-169 for dilation.
 
-I selected checkpoints by held-out validation loss and scored the same folds. These are frame-level validation cross-validation results; rankings are descriptive. Separate patient identities across video IDs are unverified.
+The [CPU script](../scripts/evaluate.py) samples groups with replacement within each outer fold, preserving paired decisions. It uses 10,000 replicates and seed 42 for appearance followed by dilation, resetting the seed for Farabi. Differences are Swin-Base minus CNN in percentage points. The intervals condition on the fitted checkpoints.
 
-## Optuna results
+| Cohort | Manuscript 95% interval | Independent computation from counts |
+|---|---:|---:|
+| Farabi appearance | 1.33 to 4.79 | 1.35 to 4.78 |
+| Multi-source appearance | 0.44 to 7.21 | 0.45 to 7.19 |
+| Dilation | −0.22 to 1.97 | −0.22 to 1.97 |
 
-I ran **12 trial attempts per CNN and task (240 total)**, selected hyperparameters by validation macro-F1, and trained final models using fixed training/validation/test partitions.
+All six point estimates agree to two decimal places. The original bootstrap draw sequence was unavailable. The recomputed interval endpoints differ by up to 0.02 percentage points at the displayed precision.
 
-The [Optuna section](optuna/README.md) contains comparisons, selected hyperparameters, and charts. I distinguish search validation, final training validation, and test scores, keeping them separate from K-fold results.
+## Additional experiments
 
-CSV scores use fractions in [0, 1]; README tables use percentages.
+- [Source comparison](source_comparison.csv) reports fixed-split Swin-Small experiments. The farabi3 preset trains a three-class model and scores 87.81% macro-F1 on 329 frames. The main Farabi analysis uses 2,194 out-of-fold frames from four-class models.
+- [Robustness summary](ablation_paper_table.csv), [class metrics](ablation_per_class_metrics.csv) and [paired intervals](ablation_paired_video_bootstrap_intervals.csv) compare the original input, padding removal, text masking and both modifications at inference. These tests quantify sensitivity to specific changes. They cannot establish which visual cues caused a prediction.
+- [Efficiency](efficiency.csv) reports 19 models × two tasks × two precision modes on a Tesla T4 at 448 × 448 and batch size one. Each row covers three repeats of 300 timed iterations after 50 warm-up iterations per repeat. Timing repetitions reuse inputs. They do not represent independent clinical cases.
+
+Columns ending in _pct use percentages. Columns ending in _pp use percentage points.

@@ -1,7 +1,7 @@
 {
   "severity": {
-    "zip_id": "1Pd07v0EOtGLux7DAZxjmhuyXPzNuLoJ_",
-    "metadata_id": "1nFPVj2XYvzKXnb8Pp0Ou_Qb_uQwUYdhQ",
+    "zip_id": "",
+    "metadata_id": "",
     "ext": "csv",
     "classes": [
       "low nuclear density",
@@ -20,8 +20,8 @@
     "expected_hash": "72706e46c171d2cb2858c8fa51ce449e46909a4388cbbe8f0cd297746751735c"
   },
   "poor_dilation": {
-    "zip_id": "1hpCGfGdu-wjB2oi0xFNzb-pF4-mWjbWi",
-    "metadata_id": "1rHw_AlqBx_wdmsKtlJWlzt8-Hs4ZdSmF",
+    "zip_id": "",
+    "metadata_id": "",
     "ext": "csv",
     "classes": [
       "normal",

@@ -26,34 +26,8 @@ def fetch(task, kind):
         p = Path(override)
         require(p.is_file(), f'Missing local file: {p}')
         return p
-    p = DATA_ROOT / task / ('images.zip' if kind == 'zip' else 'labels.' + spec['ext'])
-    p.parent.mkdir(parents=True, exist_ok=True)
-    if p.is_file():
-        return p
-    part = p.with_suffix(p.suffix + '.part')
-    if kind == 'metadata' and spec['ext'] == 'xlsx':
-        import requests
-        try:
-            response = requests.get('https://docs.google.com/spreadsheets/d/' +
-                                    spec['metadata_id'] + '/export?format=xlsx', timeout=180)
-            response.raise_for_status()
-            part.write_bytes(response.content)
-        except requests.RequestException:
-            part.unlink(missing_ok=True)
-        if not zipfile.is_zipfile(part):
-            import gdown
-            part.unlink(missing_ok=True)
-            gdown.download(id=spec['metadata_id'], output=str(part), quiet=False)
-    else:
-        import gdown
-        result = gdown.download(id=spec['zip_id'] if kind == 'zip' else spec['metadata_id'],
-                                output=str(part), quiet=False)
-        require(result is not None, 'Drive download failed. Check sharing or use LOCAL_FILES.')
-    require(part.is_file() and part.stat().st_size > 0, f'Empty download: {p}')
-    if kind == 'zip' or spec['ext'] == 'xlsx':
-        require(zipfile.is_zipfile(part), f'Invalid ZIP/XLSX: {p}')
-    part.replace(p)
-    return p
+    raise FileNotFoundError(f"Configure a local {kind} input for {task}.")
+
 
 def canonical_metadata(path, task):
     spec = SOURCES[task]

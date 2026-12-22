@@ -1,9 +1,0 @@
-__pycache__/
-*.py[cod]
-.pytest_cache/
-outputs/
-*.pth
-*.pt
-data/
-.ipynb_checkpoints/
-

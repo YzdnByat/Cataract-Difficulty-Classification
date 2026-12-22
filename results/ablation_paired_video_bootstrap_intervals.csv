@@ -1,0 +1,19 @@
+contrast,metric,model,condition,estimate_pp,ci95_low_pp,ci95_high_pp,replicates,recording_groups,resampling,sign
+original_minus_modified,macro_f1,EfficientNet-B1,02_padding_removed,7.59649612224,2.12728747202,13.057160236,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,macro_f1,Swin-Base,02_padding_removed,-0.594342870956,-4.66438227751,2.2896112728,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+difference_in_drop_B1_minus_Swin,macro_f1,B1_minus_Swin,02_padding_removed,8.19083899319,1.89167893517,15.8141237052,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,macro_f1,EfficientNet-B1,03_text_masked,0.758400213079,-0.708974381255,2.78561965355,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,macro_f1,Swin-Base,03_text_masked,-0.186511868931,-0.58980873982,0,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+difference_in_drop_B1_minus_Swin,macro_f1,B1_minus_Swin,03_text_masked,0.94491208201,-0.574993866167,2.98032051507,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,macro_f1,EfficientNet-B1,04_combined,12.0076030874,6.90564691381,17.1298870592,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,macro_f1,Swin-Base,04_combined,-0.784728616741,-4.92378436285,2.12627997493,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+difference_in_drop_B1_minus_Swin,macro_f1,B1_minus_Swin,04_combined,12.7923317041,6.50316254795,20.3961078392,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,accuracy,EfficientNet-B1,02_padding_removed,2.88713910761,-0.515463917526,6.77506775068,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,accuracy,Swin-Base,02_padding_removed,0.262467191601,-1.55844155844,2.07792207792,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+difference_in_drop_B1_minus_Swin,accuracy,B1_minus_Swin,02_padding_removed,2.62467191601,-1.2500783208,6.77976748148,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,accuracy,EfficientNet-B1,03_text_masked,0.262467191601,-1.0582010582,1.6348773842,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,accuracy,Swin-Base,03_text_masked,-0.262467191601,-0.813008130081,0,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+difference_in_drop_B1_minus_Swin,accuracy,B1_minus_Swin,03_text_masked,0.524934383202,-0.842696629213,2.03575323259,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,accuracy,EfficientNet-B1,04_combined,6.03674540682,2.28397554222,10.2209944751,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+original_minus_modified,accuracy,Swin-Base,04_combined,0,-1.90217391304,1.87667560322,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
+difference_in_drop_B1_minus_Swin,accuracy,B1_minus_Swin,04_combined,6.03674540682,1.85676392573,10.5128361858,10000,97,paired video-group bootstrap stratified by reference class,positive = larger performance drop
